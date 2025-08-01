@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Agenda de Contatos</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: linear-gradient(to right, #e0f7fa, #ffffff);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    form {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+      width: 100%;
+      max-width: 500px;
+    }
+
+    input {
+      padding: 10px;
+      margin: 5px 0;
+      width: calc(100% - 20px);
+      display: block;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    button {
+      padding: 10px 20px;
+      background-color: #00796b;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background-color: #004d40;
+    }
+
+    table {
+      width: 100%;
+      max-width: 500px;
+      border-collapse: collapse;
+      background-color: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    th, td {
+      padding: 12px;
+      border: 1px solid #ccc;
+      text-align: left;
+    }
+
+    th {
+      background-color: #e0f2f1;
+    }
+  </style>
+</head>
+<body>
+  <h1>Agenda de Contatos</h1>
+
+  <form id="form-contato">
+    <input type="text" id="nome" placeholder="Nome completo (com sobrenome)" required />
+    <input type="tel" id="telefone" placeholder="Telefone com DDD (somente números)" required maxlength="10" />
+    <button type="submit">Cadastrar</button>
+  </form>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Nome</th>
+        <th>Telefone</th>
+      </tr>
+    </thead>
+    <tbody id="tabela-contatos">
+      <!-- Contatos serão inseridos aqui -->
+    </tbody>
+  </table>
+
+  <script>
+    const form = document.getElementById('form-contato');
+    const tabela = document.getElementById('tabela-contatos');
+
+    form.addEventListener('submit', function(event) {
+      event.preventDefault();
+
+      const nome = document.getElementById('nome').value.trim();
+      const telefone = document.getElementById('telefone').value.trim();
+
+      const nomeCompleto = nome.split(" ").filter(palavra => palavra.length > 1);
+      const telefoneValido = /^\d{10}$/.test(telefone);
+
+      if (nomeCompleto.length < 2) {
+        alert("Por favor, insira pelo menos nome e sobrenome.");
+        return;
+      }
+
+      if (!telefoneValido) {
+        alert("O telefone deve conter exatamente 10 dígitos numéricos (ex: DDD + número).");
+        return;
+      }
+
+      const novaLinha = document.createElement('tr');
+      novaLinha.innerHTML = `<td>${nome}</td><td>(${telefone.slice(0,2)}) ${telefone.slice(2,6)}-${telefone.slice(6)}</td>`;
+      tabela.appendChild(novaLinha);
+
+      form.reset();
+    });
+  </script>
+</body>
+</html>
